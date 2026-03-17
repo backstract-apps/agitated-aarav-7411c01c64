@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agitated-aarav-7411c01c64-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-5f7d40-coll-0562dd787d0542ffaf28a091bf8bcf18/ # e.g. /infallible-naveen-... agitated-aarav-7411c01c64/
+  scaleTargetRef:
+    name: agitated-aarav-7411c01c64-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agitated-aarav-7411c01c64-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 300 # 5 min
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
